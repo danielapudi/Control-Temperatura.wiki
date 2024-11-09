@@ -1,7 +1,9 @@
 # Montaje de Simulación
 
-En primer lugar, se realizó la simulación del proyecto en Tinkercad como guía para luego pasar al montaje físico. 
 
+
+En primer lugar, se realizó la simulación del proyecto en Tinkercad como guía para luego pasar al montaje físico. 
+[Link TinkerCad](https://www.tinkercad.com/things/9hyaxkD1fKW-funky-fulffy/editelreturnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard&sharecode=kC6Ujhe4bD8zNXkFO9ApbGyV5_umCzRxCuu9evb3tRM)
 ![image](https://github.com/user-attachments/assets/8ee29985-97f5-4b8b-b795-0e4744db90ed)
 
 ## Resultado de simulación
