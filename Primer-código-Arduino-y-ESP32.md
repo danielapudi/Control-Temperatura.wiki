@@ -8,4 +8,35 @@ Después de calcular la temperatura, el código verifica si esta supera los 21°
 
 Para asegurar que el sistema actualice constantemente la lectura de temperatura y la señal de alerta, el ciclo loop incluye una pausa de un segundo entre cada lectura. Con esta configuración, el Arduino maestro realiza el monitoreo de temperatura y la activación del LED en tiempo real, alertando en caso de temperaturas elevadas.
 
-`println(asds);`
+De este modo, el primer código obtenido para Arduino se observa a continuación
+`#include <Wire.h>  // Librería para la comunicación I2C
+
+const int sensorPin = A0;  // Pin del sensor de temperatura
+const int slaveAddress = 8;  // Dirección I2C del ESP32 esclavo
+
+void setup() {
+  Wire.begin();  // Iniciar como maestro I2C
+  Serial.begin(9600);  // Comunicación serial para depuración
+}
+
+void loop() {
+  int sensorValue = analogRead(sensorPin);  // Leer valor del sensor
+  float voltage = sensorValue * (5.0 / 1023.0);  // Convertir a voltaje
+  float temperature = voltage * 100;  // Calcular la temperatura en grados Celsius
+  
+  Serial.print("Temperatura: ");
+  Serial.println(temperature);
+
+  // Si la temperatura es mayor a 30 grados, envía señal al ESP32
+  if (temperature > 30) {
+    Wire.beginTransmission(slaveAddress);  // Inicia transmisión I2C
+    Wire.write(1);  // Enviar 1 para encender LED
+    Wire.endTransmission();  // Finaliza la transmisión
+  } else {
+    Wire.beginTransmission(slaveAddress);
+    Wire.write(0);  // Enviar 0 para apagar LED
+    Wire.endTransmission();
+  }
+
+  delay(1000);  // Espera un segundo antes de la siguiente lectura
+}`
