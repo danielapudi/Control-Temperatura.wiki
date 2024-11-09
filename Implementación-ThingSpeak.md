@@ -33,3 +33,12 @@ void enviarThingSpeak(int temperatura) {
   }
 
 ´´´
+
+# Visualización ThingSpeak
+
+Se agregan los Widgets para observar la temperatura actual, una luz verde en caso que la temperatura este dentro del rango correcto y una luz naranja en casi de que aumente a mayor de 21 grados Celcius
+
+![image](https://github.com/user-attachments/assets/1bd8188b-e3c8-4d2a-b96f-fdd691b0bba4)
+![image](https://github.com/user-attachments/assets/14bc6d81-439a-4348-a3c0-556940accdf4)
+
+[Link a ThingSpeak](https://thingspeak.mathworks.com/channels/2735915)
