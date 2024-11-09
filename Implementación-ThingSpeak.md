@@ -11,14 +11,13 @@ Además, se le asigna la llave de escritura de ThingSpeak junto con el usuario y
 
 ´´´
 void enviarThingSpeak(int temperatura) {
-  if (WiFi.status() == WL_CONNECTED) {  // Asegurarse de que está conectado a WiFi
+  if (WiFi.status() == WL_CONNECTED) {  // Comprobar si esta conectado a WiFi
     HTTPClient http;
 
-    // Crear la URL de la solicitud HTTP
     String url = String(server) + "?api_key=" + apiKey + "&field1=" + String(temperatura);
     http.begin(url);
 
-    // Enviar solicitud y verificar el código de respuesta
+    // Enviar solicitud
     int httpResponseCode = http.GET();
     if (httpResponseCode > 0) {
       Serial.print("Datos enviados a ThingSpeak: ");
@@ -32,4 +31,5 @@ void enviarThingSpeak(int temperatura) {
   } else {
     Serial.println("Error: No conectado a WiFi");
   }
+
 ´´´
