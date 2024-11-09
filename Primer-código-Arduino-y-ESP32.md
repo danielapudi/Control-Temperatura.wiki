@@ -31,5 +31,23 @@ Después de calcular la temperatura, el código verifica si esta supera los 21°
 
 Para asegurar que el sistema actualice constantemente la lectura de temperatura y la señal de alerta, el ciclo loop incluye una pausa de un segundo entre cada lectura. Con esta configuración, el Arduino maestro realiza el monitoreo de temperatura y la activación del LED en tiempo real, alertando en caso de temperaturas elevadas.
 
+# Código ESP32
 
+A continuación, se implementó el código para el dispositivo esclavo, en este caso un ESP32, el cual responde a los comandos enviados por el dispositivo maestro (Arduino). Utilizando la biblioteca Wire.h, el ESP32 se configura para operar como esclavo en una comunicación I2C.
+
+El ESP32 tiene conectado un LED en el pin digital 2, que será controlado según la información de temperatura que reciba del maestro. En la función setup, se establece el pin del LED como una salida y se inicializa la comunicación I2C en modo esclavo, especificando la dirección y registrando la función masterInfo como la encargada de gestionar los datos recibidos.
+
+```
+void masterInfo(int bytes) {
+  while (Wire.available()) {
+    int command = Wire.read();  
+    if (command == 1) {
+      digitalWrite(ledPin, HIGH);  // Enciende
+    } else {
+      digitalWrite(ledPin, LOW);  // Apaga
+    }
+  }
+```
+
+La función receiveEvent se activa cada vez que el maestro envía un mensaje. Dentro de esta función, el ESP32 lee los datos recibidos a través de I2C. Si el dato es un 1, el ESP32 enciende el LED, indicando que la temperatura ha superado los 21°C, mientras que si recibe un 0, el LED se apaga, indicando que la temperatura está dentro del rango seguro.
  
